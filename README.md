@@ -112,8 +112,6 @@ This starts the React/Nginx frontend, Spring Boot API, MySQL, Redis, Kafka, and 
 
 > I built FinClear as a full-stack CashOps prototype. The React console calls a JWT-protected Spring Boot API. When a payment is created, the application validates the balance, locks the account to prevent concurrent double-spend, enforces idempotency, and records a journal entry, audit log, and outbox event in the same transaction.
 
-For a short live-demo script and interview questions, read [docs/interview-demo.md](docs/interview-demo.md).
-
 ## Scope
 
 FinClear is a portfolio MVP using seeded data and local infrastructure. It does not connect to banks or move real money. Production work would add organization isolation, secrets management, real payment-gateway sandbox connectors, reconciliation ingestion, and Prometheus/Grafana dashboards.
