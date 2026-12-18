@@ -1,8 +1,9 @@
 import React,{useCallback,useEffect,useState}from'react';
 import{AlertTriangle,ArrowUpRight,CheckCircle2,ChevronRight,CircleDollarSign,FileCheck2,Landmark,LayoutDashboard,LogOut,Plus,ReceiptText,RefreshCw,ShieldCheck,Sparkles,WalletCards,X}from'lucide-react';
-// Same-origin requests work behind a reverse proxy in production; Vite proxies
-// this path to the local Spring Boot API during development.
-const API='/api/v1';
+// Uses VITE_API_BASE_URL in decoupled cloud deployments (e.g. Vercel -> Railway/Render),
+// falling back to same-origin '/api/v1' for Vite dev proxy and Nginx Docker Compose.
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '');
+const API = rawApiBase.endsWith('/api/v1') ? rawApiBase : `${rawApiBase}/api/v1`;
 type Tx={id:string;merchant:string;amount:number;status:string;createdAt:string};type Account={id:string;accountNumber:string;balance:number;currency:string};type Case={id:string;title:string;category:string;severity:string;amount:number;status:string;owner:string;evidence:string;createdAt:string};type Overview={availableBalance:number;processedVolume:number;paymentCount:number;openExceptions:number;exposure:number;settlementHealth:string};
 const inr=(n:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n||0);
 function Login({onReady}:{onReady:(t:string)=>void}){const[email,setEmail]=useState('admin@finclear.local');const[password,setPassword]=useState('Admin@12345');const[error,setError]=useState('');async function login(e:React.FormEvent){e.preventDefault();try{const r=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});if(!r.ok)throw Error();const x=await r.json();localStorage.setItem('finclear_token',x.token);onReady(x.token)}catch{setError('Could not sign in. Start the FinClear demo API first.')}}return <div className="login"><form className="loginCard" onSubmit={login}><div className="brand"><Sparkles/> FinClear</div><small>FINANCIAL TRUTH LAYER</small><h1>Make every rupee explainable.</h1><p>Sign in to the live CashOps workspace.</p><label>Work email</label><input value={email} onChange={e=>setEmail(e.target.value)}/><label>Password</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)}/><button className="primary full">Enter workspace <ArrowUpRight size={16}/></button>{error&&<p className="danger">{error}</p>}<em>Demo account pre-filled</em></form></div>}

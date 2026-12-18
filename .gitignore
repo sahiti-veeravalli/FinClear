@@ -1,0 +1,19 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+target/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE files
+.idea/
+.vscode/
+*.iml
